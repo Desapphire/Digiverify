@@ -16,10 +16,10 @@ const KYCApproval = () => {
     const [actionLoading, setActionLoading] = useState(null);
     const [filter, setFilter] = useState('pending');
     const [searchQuery, setSearchQuery] = useState('');
-    const [expandedUser, setExpandedUser] = useState(null);
-    const [copiedId, setCopiedId] = useState('');
+    const [expandedUser, _setExpandedUser] = useState(null);
+    const [_copiedId, setCopiedId] = useState('');
 
-    const handleCopyText = (text, id) => {
+    const _handleCopyText = (text, id) => {
         if (!text) return;
         navigator.clipboard.writeText(text);
         setCopiedId(id);

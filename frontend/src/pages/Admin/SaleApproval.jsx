@@ -18,7 +18,7 @@ const SaleApproval = () => {
     const [actionLoading, setActionLoading] = useState(null);
     const [filter, setFilter] = useState('');
     const [searchQuery, setSearchQuery] = useState('');
-    const [expandedSale, setExpandedSale] = useState(null);
+    const [expandedSale, _setExpandedSale] = useState(null);
     const [copiedField, setCopiedField] = useState(null);
 
     // Modal state for Action Reasoning

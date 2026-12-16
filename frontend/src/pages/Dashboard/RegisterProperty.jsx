@@ -34,9 +34,9 @@ const RegisterProperty = () => {
     const [faceVerifying, setFaceVerifying] = useState(false);
     const [faceStatus, setFaceStatus] = useState('aligning'); // 'aligning' | 'scanning' | 'matched' | 'failed'
     const [faceStatusMessage, setFaceStatusMessage] = useState('Position your face inside the frame');
-    const [faceMatchResult, setFaceMatchResult] = useState(null);
+    const [_faceMatchResult, setFaceMatchResult] = useState(null);
     const [cameraError, setCameraError] = useState('');
-    const [isFaceVerified, setIsFaceVerified] = useState(false);
+    const [_isFaceVerified, setIsFaceVerified] = useState(false);
 
     const videoRef = useRef(null);
     const streamRef = useRef(null);

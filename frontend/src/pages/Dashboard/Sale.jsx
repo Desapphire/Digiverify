@@ -39,7 +39,7 @@ const Sale = () => {
     const [biometricStatus, setBiometricStatus] = useState('idle'); // 'idle' | 'streaming' | 'verifying' | 'success' | 'error'
     const [biometricFeedback, setBiometricFeedback] = useState('Position your face within the camera frame');
     const [biometricError, setBiometricError] = useState('');
-    const [awsMetrics, setAwsMetrics] = useState(null);
+    const [_awsMetrics, setAwsMetrics] = useState(null);
     const [capturedSelfie, setCapturedSelfie] = useState(null);
     const [isBiometricallyVerified, setIsBiometricallyVerified] = useState(false);
 

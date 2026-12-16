@@ -163,7 +163,7 @@ const RevenueAnalytics = () => {
         }
 
         if (timeframe === 'quarter') {
-            const qMonths = ['Month 1', 'Month 2', 'Month 3'].map((name, i) => ({
+            const qMonths = ['Month 1', 'Month 2', 'Month 3'].map((name, _i) => ({
                 month: name,
                 stampDuty: 0,
                 regFee: 0,

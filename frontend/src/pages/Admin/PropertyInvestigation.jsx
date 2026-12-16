@@ -16,12 +16,12 @@ const PropertyInvestigation = () => {
     const [loading, setLoading] = useState(false);
     const [properties, setProperties] = useState([]);
     const [allProperties, setAllProperties] = useState([]);
-    const [searched, setSearched] = useState(false);
+    const [_searched, setSearched] = useState(false);
     const [expandedProp, setExpandedProp] = useState(null);
     const [activeSubTab, setActiveSubTab] = useState('details'); // details, coOwners, legal
     const [actionLoading, setActionLoading] = useState(null);
     const [statusFilter, setStatusFilter] = useState('all');
-    const [copiedId, setCopiedId] = useState('');
+    const [_copiedId, setCopiedId] = useState('');
 
     // ── Modals ─────────────────────────────────────────────
     const [freezeModal, setFreezeModal] = useState(null); // { propId, propertyCode }
@@ -65,7 +65,7 @@ const PropertyInvestigation = () => {
         }
     };
 
-    const handleCopy = (text, id) => {
+    const _handleCopy = (text, id) => {
         if (!text) return;
         navigator.clipboard.writeText(text);
         setCopiedId(id);
@@ -1253,7 +1253,7 @@ const DetailField = ({ label, value, mono = false }) => (
     </div>
 );
 
-const ModalOverlay = ({ children, onClose }) => (
+const ModalOverlay = ({ children, onClose: _onClose }) => (
     <div style={{
         position: 'fixed',
         inset: 0,

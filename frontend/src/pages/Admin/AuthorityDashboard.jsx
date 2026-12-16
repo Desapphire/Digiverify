@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 const AdminDashboard = () => {
-    const { user } = useAuth();
+    const _user = useAuth().user;
     const navigate = useNavigate();
 
     const [activeTab, setActiveTab] = useState('kyc');
@@ -43,7 +43,7 @@ const AdminDashboard = () => {
             if (salesRes.status === 'fulfilled') setSales(salesRes.value.data?.data || []);
             if (fundRes.status === 'fulfilled') setFundBlocks(fundRes.value.data?.data || []);
             if (recoveryRes.status === 'fulfilled') setRecoveries(recoveryRes.value.data?.data || []);
-        } catch (err) {
+        } catch (_err) {
             setError('Failed to refresh dashboard data. Please try again.');
         } finally {
             setLoading(false);
@@ -1198,7 +1198,7 @@ const AdminDashboard = () => {
 };
 
 // Simple Clean Empty State Component
-const EmptyState = ({ icon: Icon, title, description }) => (
+const EmptyState = ({ icon: _Icon, title, description }) => (
     <div style={{
         display: 'flex',
         flexDirection: 'column',

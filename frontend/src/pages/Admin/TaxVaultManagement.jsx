@@ -27,7 +27,7 @@ const TaxVaultManagement = () => {
     const [calcMode, setCalcMode] = useState('area'); // 'area' | 'value'
     const [ratePerSqft, setRatePerSqft] = useState(15); // ₹15/sq.ft default
     const [valueRatePct, setValueRatePct] = useState(0.15); // 0.15% default
-    const [cessPct, setCessPct] = useState(5); // 5% default
+    const [cessPct, _setCessPct] = useState(5); // 5% default
 
     const recomputeTax = (propertyId, mode = calcMode, rate = ratePerSqft, valPct = valueRatePct, cessP = cessPct) => {
         const selected = properties.find(p => p.id === propertyId);

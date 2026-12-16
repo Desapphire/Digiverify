@@ -19,7 +19,7 @@ const FaceScanLookup = () => {
     const [cameraActive, setCameraActive] = useState(false);
     const [cameraError, setCameraError] = useState('');
     const [isScanning, setIsScanning] = useState(false);
-    const [scanProgress, setScanProgress] = useState(0);
+    const [_scanProgress, setScanProgress] = useState(0);
     const [capturedImage, setCapturedImage] = useState(null);
     const [matchResult, setMatchResult] = useState(null);
     const [error, setError] = useState('');

@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 
 const WalletRecoveryApproval = () => {
-    const navigate = useNavigate();
+    const _navigate = useNavigate();
     const [recoveries, setRecoveries] = useState([]);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(null);
@@ -19,9 +19,9 @@ const WalletRecoveryApproval = () => {
     const [filter, setFilter] = useState('');
     const [expandedId, setExpandedId] = useState(null);
     const [newWalletInput, setNewWalletInput] = useState({});
-    const [copiedId, setCopiedId] = useState('');
+    const [_copiedId, setCopiedId] = useState('');
 
-    const handleCopy = (text, id) => {
+    const _handleCopy = (text, id) => {
         if (!text) return;
         navigator.clipboard.writeText(text);
         setCopiedId(id);

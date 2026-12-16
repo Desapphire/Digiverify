@@ -18,9 +18,9 @@ const ReKycApproval = () => {
     const [filter, setFilter] = useState('resubmitted'); // 'resubmitted' | 'flagged' | 'all'
     const [searchQuery, setSearchQuery] = useState('');
     const [expandedUser, setExpandedUser] = useState(null);
-    const [copiedId, setCopiedId] = useState('');
+    const [_copiedId, setCopiedId] = useState('');
 
-    const handleCopyText = (text, id) => {
+    const _handleCopyText = (text, id) => {
         if (!text) return;
         navigator.clipboard.writeText(text);
         setCopiedId(id);

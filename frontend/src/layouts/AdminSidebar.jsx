@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import './AdminSidebar.css';
@@ -26,6 +26,49 @@ import {
     Scale,
     ScanFace
 } from 'lucide-react';
+
+const SidebarCollapseContext = createContext(false);
+
+const NavItem = ({ icon, label, active, onClick, badge }) => {
+    const isCollapsed = useContext(SidebarCollapseContext);
+    const IconComp = icon;
+    return (
+        <button
+            onClick={onClick}
+            className={`admin-nav-item ${active ? 'active' : ''}`}
+            title={isCollapsed ? label : ''}
+        >
+            <div className={`nav-content ${isCollapsed ? 'centered' : ''}`}>
+                <IconComp size={18} />
+                {!isCollapsed && <span>{label}</span>}
+            </div>
+            {!isCollapsed && badge && (
+                <span style={{
+                    fontSize: '0.65rem',
+                    fontWeight: 700,
+                    padding: '1px 6px',
+                    borderRadius: '9999px',
+                    background: '#2563EB',
+                    color: '#FFFFFF'
+                }}>
+                    {badge}
+                </span>
+            )}
+        </button>
+    );
+};
+
+const NavSection = ({ title, children, divider = true }) => {
+    const isCollapsed = useContext(SidebarCollapseContext);
+    return (
+        <div className={`admin-nav-section ${divider ? 'with-divider' : ''}`}>
+            {!isCollapsed && title && (
+                <div className="admin-section-title">{title}</div>
+            )}
+            {children}
+        </div>
+    );
+};
 
 const AdminSidebar = () => {
     const { logout, user } = useAuth();
@@ -62,43 +105,8 @@ const AdminSidebar = () => {
         return 'Officer Portal';
     };
 
-    // ── Nav Item ──
-    const NavItem = ({ icon: Icon, label, active, onClick, badge }) => (
-        <button
-            onClick={onClick}
-            className={`admin-nav-item ${active ? 'active' : ''}`}
-            title={isCollapsed ? label : ''}
-        >
-            <div className={`nav-content ${isCollapsed ? 'centered' : ''}`}>
-                <Icon size={18} />
-                {!isCollapsed && <span>{label}</span>}
-            </div>
-            {!isCollapsed && badge && (
-                <span style={{
-                    fontSize: '0.65rem',
-                    fontWeight: 700,
-                    padding: '1px 6px',
-                    borderRadius: '9999px',
-                    background: '#2563EB',
-                    color: '#FFFFFF'
-                }}>
-                    {badge}
-                </span>
-            )}
-        </button>
-    );
-
-    // ── Section ──
-    const NavSection = ({ title, children, divider = true }) => (
-        <div className={`admin-nav-section ${divider ? 'with-divider' : ''}`}>
-            {!isCollapsed && title && (
-                <div className="admin-section-title">{title}</div>
-            )}
-            {children}
-        </div>
-    );
-
     return (
+        <SidebarCollapseContext.Provider value={isCollapsed}>
         <div className="admin-portal-wrapper">
             {/* ── Sidebar ── */}
             <aside className={`admin-sidebar ${isCollapsed ? 'admin-sidebar-collapsed' : 'admin-sidebar-expanded'}`}>
@@ -298,6 +306,7 @@ const AdminSidebar = () => {
                 </div>
             </main>
         </div>
+        </SidebarCollapseContext.Provider>
     );
 };
 

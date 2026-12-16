@@ -11,12 +11,19 @@ const AppError = require('../utils/AppError');
 const fs = require('fs');
 
 const MODEL_DIR = path.resolve(__dirname, '../../model');
+const RUST_BIN = path.join(MODEL_DIR, 'rust_scorer/target/release/digiverify-scorer');
+const MODEL_EXPORT_PATH = path.join(MODEL_DIR, 'artifacts/model_export.json');
 const SCRIPT_PATH = path.join(MODEL_DIR, 'score_api.py');
 const VENV_PYTHON = path.join(MODEL_DIR, 'venv/bin/python');
 const PYTHON_CMD = process.env.PYTHON_PATH || (fs.existsSync(VENV_PYTHON) ? VENV_PYTHON : 'python');
 
+const USE_RUST_SCORER =
+    process.env.USE_PYTHON_ML !== 'true' &&
+    fs.existsSync(RUST_BIN) &&
+    fs.existsSync(MODEL_EXPORT_PATH);
+
 /**
- * Execute the Python scoring engine with a JSON payload.
+ * Execute the ML scoring engine (Rust binary by default, Python fallback) with a JSON payload.
  * @param {Object} payload 
  * @returns {Promise<Object>}
  */
@@ -24,9 +31,15 @@ const runModelScoring = (payload) => {
     return new Promise((resolve, reject) => {
         let isTimedOut = false;
         const jsonString = JSON.stringify(payload);
-        const child = spawn(PYTHON_CMD, [SCRIPT_PATH], {
+        const cmd = USE_RUST_SCORER ? RUST_BIN : PYTHON_CMD;
+        const args = USE_RUST_SCORER ? [] : [SCRIPT_PATH];
+        const child = spawn(cmd, args, {
             cwd: MODEL_DIR,
-            env: { ...process.env, PYTHONIOENCODING: 'utf-8' },
+            env: {
+                ...process.env,
+                PYTHONIOENCODING: 'utf-8',
+                DIGIVERIFY_MODEL_PATH: MODEL_EXPORT_PATH,
+            },
             timeout: 8000, // 8-second execution timeout
         });
 
@@ -380,6 +393,10 @@ const runBatchPropertyRiskCalculations = async () => {
  */
 let autoMlInterval = null;
 const startAutoMlScheduler = () => {
+    if (process.env.PAUSE_AUTO_ML_SCHEDULER === 'true') {
+        console.log('⏸️  Scheduled Auto-ML Property Risk calculation is PAUSED (PAUSE_AUTO_ML_SCHEDULER=true).');
+        return;
+    }
     if (autoMlInterval) return;
 
     // Run an initial batch calculation 10 seconds after server startup

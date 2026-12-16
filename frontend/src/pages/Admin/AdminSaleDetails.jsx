@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { saleService } from '../../services/sale.service';
 import { adminService } from '../../services/admin.service';
 import { propertyService } from '../../services/property.service';
-import { riskService } from '../../services/risk.service';
 import RiskAnalysisWidget from '../../components/RiskAnalysisWidget';
 import {
     Activity, CheckCircle2, XCircle, Loader2,
@@ -126,7 +125,7 @@ const AdminSaleDetails = () => {
         }
     };
 
-    const shortenWallet = (addr) => addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : '—';
+    const _shortenWallet = (addr) => addr ? `${addr.slice(0, 6)}...${addr.slice(-4)}` : '—';
     const shortenId = (uuid) => uuid ? uuid.slice(0, 8) : '—';
 
     const getStatusBadge = (status) => {
