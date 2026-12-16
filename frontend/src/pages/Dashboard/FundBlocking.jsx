@@ -12,10 +12,10 @@ import './PropertyPages.css';
 const FundBlocking = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const { user } = useAuth();
+    const _user = useAuth().user;
 
     const [sale, setSale] = useState(null);
-    const [fundBlocks, setFundBlocks] = useState([]);
+    const [_fundBlocks, setFundBlocks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [submitting, setSubmitting] = useState(false);
     const [error, setError] = useState('');
@@ -37,7 +37,7 @@ const FundBlocking = () => {
                     if (confirmedBlock || saleData?.fundsBlocked) {
                         setStep('success');
                     }
-                } catch (e) {
+                } catch (_e) {
                     // non-critical
                 }
             } catch (err) {

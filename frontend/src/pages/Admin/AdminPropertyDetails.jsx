@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { propertyService } from '../../services/property.service';
 import { adminService } from '../../services/admin.service';
 import { riskService } from '../../services/risk.service';
-import { saleService } from '../../services/sale.service';
 import {
     Building2, CheckCircle2, XCircle, Loader2,
     RefreshCcw, Search, MapPin, Ruler, Hash, Wallet,

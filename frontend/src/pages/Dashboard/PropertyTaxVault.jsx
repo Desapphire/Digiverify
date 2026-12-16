@@ -8,7 +8,7 @@ import {
 import './PropertyPages.css';
 
 const PropertyTaxVault = () => {
-    const { user } = useAuth();
+    const _user = useAuth().user;
     const [properties, setProperties] = useState([]);
     const [loading, setLoading] = useState(true);
     const [payingId, setPayingId] = useState(null);

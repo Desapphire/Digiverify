@@ -100,7 +100,7 @@ const PropertyVerification = () => {
         }
     };
 
-    const toggleExpand = (prop) => {
+    const _toggleExpand = (prop) => {
         if (expandedProp === prop.id) {
             setExpandedProp(null);
         } else {

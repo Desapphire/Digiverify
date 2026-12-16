@@ -150,7 +150,7 @@ const evaluatePropertyRecords = (rawProps, rawSales, rawUsers) => {
         }
 
         const amlRisk = dbRisk?.fullAnalysis?.aml_risk;
-        const buyerRisk = dbRisk?.fullAnalysis?.buyer_risk;
+        const _buyerRisk = dbRisk?.fullAnalysis?.buyer_risk;
         const priceRisk = dbRisk?.fullAnalysis?.price_risk;
 
         const priceIntegrity = priceRisk ? Math.max(10, Math.min(100, Math.round(100 - (priceRisk.score || 0)))) : Math.max(10, Math.min(100, Math.round(100 - Math.abs(priceDeviation) * 1.2)));

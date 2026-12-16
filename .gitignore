@@ -74,3 +74,7 @@ contracts/cache/
 # ─── Machine Learning & Data ──────────────────────────────────────────────────
 model/artifacts/
 *.joblib
+
+# ─── Rust Build Artifacts ─────────────────────────────────────────────────────
+target/
+backend/rust/

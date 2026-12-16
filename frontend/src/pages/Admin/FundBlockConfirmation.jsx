@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 const FundBlockConfirmation = () => {
-    const navigate = useNavigate();
+    const _navigate = useNavigate();
     const [fundBlocks, setFundBlocks] = useState([]);
     const [loading, setLoading] = useState(true);
     const [actionLoading, setActionLoading] = useState(null);
@@ -18,7 +18,7 @@ const FundBlockConfirmation = () => {
     const [filter, setFilter] = useState('');
     const [expandedBlock, setExpandedBlock] = useState(null);
     const [bankRefInput, setBankRefInput] = useState({});
-    const [copiedField, setCopiedField] = useState(null);
+    const [_copiedField, setCopiedField] = useState(null);
 
     const fetchFundBlocks = async () => {
         setLoading(true);
@@ -36,7 +36,7 @@ const FundBlockConfirmation = () => {
         fetchFundBlocks();
     }, []);
 
-    const handleCopy = (text, id) => {
+    const _handleCopy = (text, id) => {
         if (!text) return;
         navigator.clipboard.writeText(text);
         setCopiedField(id);

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { createContext, useContext, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useWeb3 } from '../context/Web3Context';
@@ -29,9 +29,44 @@ import {
     Landmark
 } from 'lucide-react';
 
+const SidebarCollapseContext = createContext(false);
+
+const NavItem = ({ icon, label, active, onClick, badge }) => {
+    const isCollapsed = useContext(SidebarCollapseContext);
+    const IconComp = icon;
+    return (
+        <button
+            onClick={onClick}
+            className={`user-nav-item ${active ? 'active' : ''}`}
+            title={isCollapsed ? label : undefined}
+        >
+            <div className={`nav-content ${isCollapsed ? 'centered' : ''}`}>
+                <IconComp size={18} className="nav-icon" />
+                {!isCollapsed && <span className="nav-label">{label}</span>}
+            </div>
+            {isCollapsed && <div className="user-tip">{label}</div>}
+            {!isCollapsed && badge > 0 && (
+                <div className="user-nav-badge">{badge}</div>
+            )}
+        </button>
+    );
+};
+
+const NavSection = ({ title, children, divider = true }) => {
+    const isCollapsed = useContext(SidebarCollapseContext);
+    return (
+        <div className={`user-nav-section ${divider ? 'with-divider' : ''}`}>
+            {!isCollapsed && title && (
+                <div className="user-section-title">{title}</div>
+            )}
+            {children}
+        </div>
+    );
+};
+
 const Sidebar = () => {
     const { logout, user } = useAuth();
-    const { account, chainId, connectWallet, isConnecting } = useWeb3();
+    const { account, connectWallet, isConnecting } = useWeb3();
     const navigate = useNavigate();
     const location = useLocation();
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -78,35 +113,8 @@ const Sidebar = () => {
 
     const breadcrumb = getBreadcrumbInfo();
 
-    // ── Nav Item Component ──
-    const NavItem = ({ icon: Icon, label, active, onClick, badge }) => (
-        <button
-            onClick={onClick}
-            className={`user-nav-item ${active ? 'active' : ''}`}
-            title={isCollapsed ? label : undefined}
-        >
-            <div className={`nav-content ${isCollapsed ? 'centered' : ''}`}>
-                <Icon size={18} className="nav-icon" />
-                {!isCollapsed && <span className="nav-label">{label}</span>}
-            </div>
-            {isCollapsed && <div className="user-tip">{label}</div>}
-            {!isCollapsed && badge > 0 && (
-                <div className="user-nav-badge">{badge}</div>
-            )}
-        </button>
-    );
-
-    // ── Nav Section Component ──
-    const NavSection = ({ title, children, divider = true }) => (
-        <div className={`user-nav-section ${divider ? 'with-divider' : ''}`}>
-            {!isCollapsed && title && (
-                <div className="user-section-title">{title}</div>
-            )}
-            {children}
-        </div>
-    );
-
     return (
+        <SidebarCollapseContext.Provider value={isCollapsed}>
         <div className="portal-shell-container">
             {/* ── Fixed Sidebar ── */}
             <aside className={`user-sidebar ${isCollapsed ? 'user-sidebar-collapsed' : 'user-sidebar-expanded'}`}>
@@ -360,6 +368,7 @@ const Sidebar = () => {
                 </div>
             </main>
         </div>
+        </SidebarCollapseContext.Provider>
     );
 };
 
